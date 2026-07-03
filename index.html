@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano myClassroom Strategic Market Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #f0f2f5; color: #1a237e; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (max-width: 768px) { .chart-container { height: 300px; } }
+        .material-card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); transition: transform 0.2s; }
+        .material-card:hover { transform: translateY(-4px); }
+        .vibrant-gradient { background: linear-gradient(135deg, #1A237E 0%, #3F51B5 100%); }
+        .accent-amber { background-color: #FFD600; }
+        .text-accent { color: #FFD600; }
+        .scroll-smooth { scroll-behavior: smooth; }
+        .timeline-dot { width: 16px; height: 16px; background-color: #FFD600; border-radius: 50%; border: 3px solid #1A237E; }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+<!-- 
+Selected Palette: Brilliant Indigo & Electric Amber (High Contrast, Professional & Vibrant)
+Primary: #1A237E | Secondary: #3F51B5 | Accent: #FFD600 | Success: #2E7D32 | Alert: #C62828
+
+Narrative Plan:
+1. Introduction: Market Opportunity & Growth (7.2B to 17.8B).
+2. Local Demand: Telangana Student Pipeline Analysis.
+3. Competitor Matrix: Visualizing the "Factory Model" vs. Nano's Personalization.
+4. Consumer Psychology: Mapping Parent & Student fears to Nano's USPs.
+5. Digital Strategy: The Multi-channel Acquisition Funnel.
+6. Execution: 90-Day Action Roadmap & Recommendations.
+
+Visualization Selection Summary:
+1. Market Growth (Chart.js Bar): To show scale and CAGR.
+2. Pipeline Breakdown (Chart.js Donut): Telangana exam distribution.
+3. Competitor Fees/Batches (Chart.js Bubble): Comparing price vs. attention.
+4. Psychology Mapping (Styled HTML Cards): Emotional triggers.
+5. 90-Day Timeline (Styled HTML/CSS): Phased execution.
+6. SWOT Analysis (Styled HTML Grid).
+- CONFIRMATION: NO SVG used. ALL charts use Canvas rendering. NO Mermaid JS used.
+-->
+
+<nav class="fixed top-0 w-full vibrant-gradient text-white z-50 shadow-lg px-6 py-4 flex justify-between items-center">
+    <div class="text-xl font-bold tracking-tight">Nano <span class="text-accent">myClassroom</span> | Strategy Hub</div>
+    <div class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="#market" class="hover:text-accent transition">Market</a>
+        <a href="#competitors" class="hover:text-accent transition">Competitors</a>
+        <a href="#psychology" class="hover:text-accent transition">Psychology</a>
+        <a href="#strategy" class="hover:text-accent transition">Strategy</a>
+        <a href="#roadmap" class="hover:text-accent transition">Roadmap</a>
+    </div>
+</nav>
+
+<header class="pt-24 pb-12 vibrant-gradient text-white px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between">
+        <div class="md:w-1/2 mb-8 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+                Redefining Long-Term Excellence in Hyderabad
+            </h1>
+            <p class="text-lg opacity-90 mb-6 italic">
+                Strategic analysis for DEEKSHA (JEE) & SANKALP (NEET) programs.
+            </p>
+            <div class="flex space-x-4">
+                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold border border-white/20">Market Size: $7.2B</span>
+                <span class="px-4 py-2 bg-white/10 rounded-full text-sm font-semibold border border-white/20">Target CAGR: 10.29%</span>
+            </div>
+        </div>
+        <div class="md:w-1/3 text-center bg-white/10 p-8 rounded-2xl border border-white/20 backdrop-blur-sm">
+            <div class="text-5xl font-bold text-accent mb-2">45</div>
+            <p class="uppercase tracking-widest text-sm font-bold">Max Batch Size</p>
+            <p class="text-xs mt-2 opacity-70">The Nano Differentiator in a crowded market</p>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+    <!-- Section 1: Market Landscape -->
+    <section id="market" class="mb-20">
+        <div class="mb-10 text-center">
+            <h2 class="text-3xl font-bold mb-4">The Telangana Opportunity</h2>
+            <p class="max-w-3xl mx-auto text-gray-600">
+                Telangana's competitive coaching market is entering a high-growth phase. With over 1 million students appearing for board exams annually, the "Long Term" segment for repeaters represents the most intensive commercial intent.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="material-card p-6">
+                <h3 class="text-xl font-bold mb-4 text-indigo-900">National Market Growth (USD Billions)</h3>
+                <div class="chart-container">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-gray-600">
+                    The sector is projected to reach $17.8B by 2034. For Nano, this highlights the scalability of a premium, localized model against mass-market generic offerings.
+                </p>
+            </div>
+            <div class="material-card p-6">
+                <h3 class="text-xl font-bold mb-4 text-indigo-900">Telangana Student Pipeline (2026)</h3>
+                <div class="chart-container">
+                    <canvas id="pipelineChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-gray-600">
+                    With 72,000+ NEET aspirants and 500,000+ Intermediate students, the pool of candidates for "Long Term" coaching is at an all-time high in Hyderabad.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Competitor Analysis -->
+    <section id="competitors" class="mb-20">
+        <div class="vibrant-gradient text-white p-8 rounded-2xl mb-12 flex flex-col md:flex-row items-center">
+            <div class="md:w-2/3">
+                <h2 class="text-3xl font-bold mb-4">Competitor Intelligence Matrix</h2>
+                <p class="opacity-90">
+                    While legacy giants dominate through "Rank Glorification," their factory-style operations create a vacuum for personalized attention. Nano exploits this by positioning as a "Care-First" alternative.
+                </p>
+            </div>
+            <div class="md:w-1/3 flex justify-end">
+                <div class="p-4 bg-accent-amber text-indigo-900 rounded-lg font-bold shadow-lg">
+                    Insight: Avoid the "Comparison Trap"
+                </div>
+            </div>
+        </div>
+
+        <div class="material-card p-8 mb-8">
+            <h3 class="text-xl font-bold mb-6 text-indigo-900">Fee Structure vs. Batch Density Analysis</h3>
+            <div class="chart-container h-96">
+                <canvas id="competitorMatrixChart"></canvas>
+            </div>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div class="p-4 border-r border-gray-100">
+                    <div class="text-indigo-900 font-bold text-lg">Sri Chaitanya/Narayana</div>
+                    <p class="text-xs text-gray-500 uppercase">Factory Model: 200+ Batch Size</p>
+                </div>
+                <div class="p-4 border-r border-gray-100">
+                    <div class="text-indigo-900 font-bold text-lg">Physics Wallah</div>
+                    <p class="text-xs text-gray-500 uppercase">Mass Affordability: Chaotic Doubts</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-indigo-900 font-bold text-lg">Nano myClassroom</div>
+                    <p class="text-xs text-accent uppercase font-black">Strategic Edge: 45 Batch Cap</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Psychology & SWOT -->
+    <section id="psychology" class="mb-20">
+        <h2 class="text-3xl font-bold text-center mb-12">Decoding the Repeater Mindset</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-red-50 p-6 rounded-xl border-l-8 border-red-600">
+                <h4 class="font-bold text-red-900 mb-2 uppercase tracking-wide">The Anxiety of the Parent</h4>
+                <ul class="space-y-3 text-red-800">
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        Fear of ROI: "Will another year produce the same result?"
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        Fear of Neglect: "Will my child be ignored in a 200-student crowd?"
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        Buying Trigger: Trust, Weekly SMS Updates, AC Hostels.
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-xl border-l-8 border-indigo-600">
+                <h4 class="font-bold text-indigo-900 mb-2 uppercase tracking-wide">The Dissonance of the Student</h4>
+                <ul class="space-y-3 text-indigo-800">
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        The Comparison Trap: "My friends are already in college."
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        Need for Safety: "I need a place where it's okay to ask basic doubts."
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 mt-1">&#8226;</span>
+                        Buying Trigger: IITian Faculty Access, Small Batch, No Shuffling.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="material-card p-8">
+            <h3 class="text-2xl font-bold mb-8 text-center">SWOT Analysis for Nano myClassroom</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 rounded-lg border-2 border-indigo-100 bg-indigo-50">
+                    <div class="font-bold text-indigo-900 mb-2 text-lg">Strengths</div>
+                    <p class="text-sm">45-student batch limit, No merit-based segregation, IITian faculty stability.</p>
+                </div>
+                <div class="p-5 rounded-lg border-2 border-amber-100 bg-amber-50">
+                    <div class="font-bold text-amber-900 mb-2 text-lg">Weaknesses</div>
+                    <p class="text-sm">Lower mainstream recall than Allen/Chaitanya, perceived as niche premium.</p>
+                </div>
+                <div class="p-5 rounded-lg border-2 border-green-100 bg-green-50">
+                    <div class="font-bold text-green-900 mb-2 text-lg">Opportunities</div>
+                    <p class="text-sm">Resentment against factory models, growth in Mallampet/Bachupally hubs.</p>
+                </div>
+                <div class="p-5 rounded-lg border-2 border-red-100 bg-red-50">
+                    <div class="font-bold text-red-900 mb-2 text-lg">Threats</div>
+                    <p class="text-sm">Aggressive predatory pricing from PW, rising CAC during peak results window.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Digital Funnel & Strategy -->
+    <section id="strategy" class="mb-20">
+        <h2 class="text-3xl font-bold text-center mb-12">The Digital Acquisition Funnel</h2>
+        <div class="flex flex-col items-center">
+            <div class="w-full max-w-2xl bg-indigo-900 text-white p-6 rounded-t-3xl text-center font-bold">
+                AWARENESS: Meta Ads (Parent/School Radius) & YouTube
+            </div>
+            <div class="w-11/12 max-w-2xl bg-indigo-700 text-white p-6 text-center font-bold">
+                INTEREST: Google Search (JEE/NEET Long Term Keywords)
+            </div>
+            <div class="w-10/12 max-w-2xl bg-indigo-500 text-white p-6 text-center font-bold">
+                CONSIDERATION: Multi-step Landing Page (No-friction lead forms)
+            </div>
+            <div class="w-9/12 max-w-2xl bg-accent-amber text-indigo-900 p-6 rounded-b-3xl text-center font-extrabold">
+                ENROLLMENT: Direct Counselling & CRM Nurturing
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Roadmap -->
+    <section id="roadmap" class="mb-20">
+        <h2 class="text-3xl font-bold text-center mb-12">90-Day Execution Roadmap</h2>
+        <div class="relative max-w-4xl mx-auto space-y-12 pb-12">
+            <div class="absolute left-8 top-0 h-full w-1 bg-indigo-200"></div>
+            
+            <div class="relative pl-16">
+                <div class="absolute left-6 timeline-dot"></div>
+                <div class="material-card p-6">
+                    <h4 class="font-bold text-indigo-900 text-xl mb-2">Phase 1: Foundation (Days 1-30)</h4>
+                    <p class="text-gray-600">Launch optimized Landing Pages for DEEKSHA & SANKALP. Initiate Google Search with high-intent exact match keywords. Implement exhaustive negative lists to block 'job' and 'free' traffic.</p>
+                </div>
+            </div>
+
+            <div class="relative pl-16">
+                <div class="absolute left-6 timeline-dot"></div>
+                <div class="material-card p-6">
+                    <h4 class="font-bold text-indigo-900 text-xl mb-2">Phase 2: Scale & Retarget (Days 31-60)</h4>
+                    <p class="text-gray-600">Deploy Meta Retargeting for landing page visitors. Launch YouTube Action campaigns targeting students. Scale Performance Max (PMax) using lookalike audience signals from CRM data.</p>
+                </div>
+            </div>
+
+            <div class="relative pl-16">
+                <div class="absolute left-6 timeline-dot"></div>
+                <div class="material-card p-6">
+                    <h4 class="font-bold text-indigo-900 text-xl mb-2">Phase 3: Conversion Max (Days 61-90)</h4>
+                    <p class="text-gray-600">Apply urgency hooks in Meta Ads ("Last 10 Seats"). Synchronize localized geo-fencing in Mallampet and Kukatpally with offline career seminars. Target results-day keywords aggressively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Top 25 Recommendations -->
+    <section class="mb-20 bg-white p-10 rounded-3xl shadow-xl border-t-8 border-accent-amber">
+        <h2 class="text-3xl font-bold mb-8 text-center">Top 25 Strategic Recommendations</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">01</div>
+                <div class="text-sm font-medium">Weaponize "Max 45 Batch Size" as the core USP.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">02</div>
+                <div class="text-sm font-medium">Market "No Merit-Based Shuffling" for student safety.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">03</div>
+                <div class="text-sm font-medium">Use Multi-Step forms to increase lead quality.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">04</div>
+                <div class="text-sm font-medium">Geo-fence (3km) around high-end Bachupally schools.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">05</div>
+                <div class="text-sm font-medium">Highlight 20+ years of stable IITian faculty.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">06</div>
+                <div class="text-sm font-medium">Apply Account-Level negatives for "Jobs/Hiring".</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">07</div>
+                <div class="text-sm font-medium">Promote BITSAT-specific logic/English training.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">08</div>
+                <div class="text-sm font-medium">Use specific "Parent Anxiety" hooks in Meta Copy.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">09</div>
+                <div class="text-sm font-medium">Optimize GBP for Kukatpally & Mallampet weekly.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">10</div>
+                <div class="text-sm font-medium">Showcase Digital Smart Boards & AC Comfort.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">11</div>
+                <div class="text-sm font-medium">Launch Scholarship Test (MY SEAT PLUS) as a hook.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">12</div>
+                <div class="text-sm font-medium">Implement Course Schema for SERP visibility.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">13</div>
+                <div class="text-sm font-medium">Bid on competitor brand names (Conquesting).</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">14</div>
+                <div class="text-sm font-medium">Host Career Seminars in community halls.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">15</div>
+                <div class="text-sm font-medium">Showcase Shamshabad Hostel Hygiene/Safety.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">16</div>
+                <div class="text-sm font-medium">Automate Weekly Parent Performance SMS.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">17</div>
+                <div class="text-sm font-medium">Utilize "Results Day" high-intent bidding.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">18</div>
+                <div class="text-sm font-medium">Create "Day in a Life" Reels for students.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">19</div>
+                <div class="text-sm font-medium">Retarget LP drop-offs with success stories.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">20</div>
+                <div class="text-sm font-medium">Audit Landing Page for mobile loading speed.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">21</div>
+                <div class="text-sm font-medium">Focus on "Dropper Strategy" SEO content.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">22</div>
+                <div class="text-sm font-medium">Partner with local residential societies.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">23</div>
+                <div class="text-sm font-medium">A/B Test 'Emotional' vs 'Rational' Meta hooks.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">24</div>
+                <div class="text-sm font-medium">Scale PMax with first-party CRM data.</div>
+            </div>
+            <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-indigo-50 transition border border-transparent hover:border-indigo-200">
+                <div class="text-indigo-600 font-bold">25</div>
+                <div class="text-sm font-medium">Run "Last Chance" scarcity ads in Month 3.</div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="vibrant-gradient text-white py-12 px-6 text-center">
+    <p class="text-lg font-bold mb-4">Nano myClassroom Strategic Planning Dashboard</p>
+    <p class="opacity-60 text-sm italic">Generated for Hyderabad Market Research Analysis 2026</p>
+</footer>
+
+<script>
+    // Label wrapping logic: ensures strings over 16 characters are arrays
+    const wrapLabel = (label) => {
+        if (label.length <= 16) return label;
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                lines.push(currentLine.trim());
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    };
+
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    // Market Growth Chart
+    new Chart(document.getElementById('marketGrowthChart'), {
+        type: 'bar',
+        data: {
+            labels: ['2025 Market Size', '2034 Projected Size'],
+            datasets: [{
+                label: 'Market Value in USD Billions',
+                data: [7.2, 17.8],
+                backgroundColor: ['#3F51B5', '#FFD600'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { display: false },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'USD Billions' } }
+            }
+        }
+    });
+
+    // Pipeline Chart
+    new Chart(document.getElementById('pipelineChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['TS Board Exms', 'NEET Registrd', 'JEE Aspirants'],
+            datasets: [{
+                data: [507948, 72956, 120000],
+                backgroundColor: ['#1A237E', '#FFD600', '#00BCD4'],
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 20 } },
+                tooltip: tooltipConfig
+            }
+        }
+    });
+
+    // Competitor Matrix Chart (Bubble Chart for Price vs. Attention)
+    // X: Estimated Fee (₹k), Y: Batch Size, R: Relative Marketing Spend
+    new Chart(document.getElementById('competitorMatrixChart'), {
+        type: 'bubble',
+        data: {
+            datasets: [
+                {
+                    label: 'Sri Chaitanya / Narayana',
+                    data: [{x: 125, y: 180, r: 25}],
+                    backgroundColor: 'rgba(26, 35, 126, 0.6)'
+                },
+                {
+                    label: 'Allen Career Inst.',
+                    data: [{x: 185, y: 120, r: 20}],
+                    backgroundColor: 'rgba(198, 40, 40, 0.6)'
+                },
+                {
+                    label: 'Physics Wallah',
+                    data: [{x: 65, y: 250, r: 30}],
+                    backgroundColor: 'rgba(46, 125, 50, 0.6)'
+                },
+                {
+                    label: 'Nano myClassroom',
+                    data: [{x: 140, y: 45, r: 15}],
+                    backgroundColor: 'rgba(255, 214, 0, 0.8)',
+                    borderColor: '#1A237E',
+                    borderWidth: 2
+                }
+            ]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                x: { title: { display: true, text: 'Estimated Fee (₹ Thousands)' }, min: 50, max: 220 },
+                y: { title: { display: true, text: 'Typical Batch Size (Students)' }, min: 0, max: 300 }
+            },
+            plugins: {
+                tooltip: tooltipConfig,
+                legend: { position: 'top' }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>
